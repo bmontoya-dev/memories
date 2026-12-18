@@ -58,13 +58,15 @@ Cada vez que hagas `git push`, Railway vuelve a publicar. Aunque alguien llegara
 
 Necesitas en tu Mac: `brew install ffmpeg` y `pip3 install pillow pillow-heif`.
 
-1. Pon en una carpeta **todas** las fotos y videos (los de ahora más los nuevos).
+1. Pon las fotos y videos **nuevos** en una carpeta.
 2. Desde `herramientas/`:
 
    ```
-   python3 procesar.py /ruta/a/las/fotos /tmp/recuerdos-opt
-   node cifrar.mjs /tmp/recuerdos-opt ../sitio ../llave-privada.txt
+   python3 procesar.py /ruta/a/las/fotos-nuevas /tmp/recuerdos-opt
+   node agregar.mjs /tmp/recuerdos-opt ../sitio ../llave-privada.txt
    ```
+
+   `agregar.mjs` cifra solo lo nuevo y lo suma a lo que ya hay. Si una foto ya estaba, la salta. (`cifrar.mjs` vuelve a armar todo desde cero; úsalo solo si quieres reconstruir la página completa.)
 
 3. Vuelve a publicar (en Railway: `git add . && git commit -m "Nuevas fotos" && git push`). El link sigue siendo el mismo.
 
